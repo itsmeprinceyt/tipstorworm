@@ -49,7 +49,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (currentCoverPhotoID) {
       const imagekit = imageKitConfig();
       try {
-        await imagekit.deleteFile(currentCoverPhotoID);
+        await imagekit.files.delete(currentCoverPhotoID);
       } catch (imageKitError: any) {
         if (
           imageKitError.message.includes("File not found") ||
