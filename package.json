@@ -39,5 +39,8 @@
     "tailwindcss": "^4",
     "tailwindcss-motion": "^1.1.1",
     "typescript": "^7"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.11.1": true
   }
 }

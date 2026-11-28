@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS user_images (
   image_type ENUM('cover', 'pfp', 'icon') NOT NULL,
   created_at VARCHAR(30) DEFAULT NULL,
   updated_at VARCHAR(30) DEFAULT NULL,
-  CONSTRAINT fk_user_images_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  CONSTRAINT fk_user_images_user FOREIGN KEY (user_id) REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS invite_tokens (
   token CHAR(36) NOT NULL PRIMARY KEY,
@@ -33,8 +33,7 @@ CREATE TABLE IF NOT EXISTS invite_tokens (
   created_at VARCHAR(30) DEFAULT NULL,
   expires_at VARCHAR(30) DEFAULT NULL,
   raffle TINYINT(1) NOT NULL DEFAULT 0,
-  CONSTRAINT fk_invite_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE
-  SET NULL
+  CONSTRAINT fk_invite_created_by FOREIGN KEY (created_by) REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS master_invite_token (
   token CHAR(36) NOT NULL PRIMARY KEY,
@@ -47,18 +46,13 @@ CREATE TABLE IF NOT EXISTS categories (
   created_by CHAR(36) DEFAULT NULL,
   created_at VARCHAR(30) DEFAULT NULL,
   updated_at VARCHAR(30) DEFAULT NULL,
-  CONSTRAINT fk_category_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE
-  SET NULL
+  CONSTRAINT fk_category_created_by FOREIGN KEY (created_by) REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS posts (
   id CHAR(36) NOT NULL PRIMARY KEY,
-  -- Title
   title VARCHAR(500) NOT NULL,
-  -- Short description which will be shown publicly
   short_description VARCHAR(255) NOT NULL UNIQUE,
-  -- Brief Description
   long_description TEXT DEFAULT NULL,
-  -- Brief Description ( markdown version for showing links and code and what not )
   markdown_description LONGTEXT DEFAULT NULL,
   icon_url VARCHAR(500) DEFAULT NULL,
   icon_id CHAR(24) DEFAULT NULL,
@@ -68,8 +62,7 @@ CREATE TABLE IF NOT EXISTS posts (
   post_status ENUM('public', 'private') NOT NULL DEFAULT 'public',
   featured TINYINT(1) NOT NULL DEFAULT 0,
   metadata JSON DEFAULT NULL,
-  CONSTRAINT fk_posts_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE
-  SET NULL
+  CONSTRAINT fk_posts_created_by FOREIGN KEY (created_by) REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS post_screenshots (
   id CHAR(36) NOT NULL PRIMARY KEY,
@@ -78,14 +71,14 @@ CREATE TABLE IF NOT EXISTS post_screenshots (
   file_id CHAR(24) DEFAULT NULL,
   created_at VARCHAR(30) DEFAULT NULL,
   updated_at VARCHAR(30) DEFAULT NULL,
-  CONSTRAINT fk_post_screenshots_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+  CONSTRAINT fk_post_screenshots_post FOREIGN KEY (post_id) REFERENCES posts(id)
 );
 CREATE TABLE IF NOT EXISTS post_categories (
   post_id CHAR(36) NOT NULL,
   category_id CHAR(36) NOT NULL,
   PRIMARY KEY (post_id, category_id),
-  CONSTRAINT fk_pc_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
-  CONSTRAINT fk_pc_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+  CONSTRAINT fk_pc_post FOREIGN KEY (post_id) REFERENCES posts(id),
+  CONSTRAINT fk_pc_category FOREIGN KEY (category_id) REFERENCES categories(id)
 );
 CREATE TABLE IF NOT EXISTS reactions (
   id CHAR(36) NOT NULL PRIMARY KEY,
@@ -94,8 +87,8 @@ CREATE TABLE IF NOT EXISTS reactions (
   type ENUM('heart', 'favorite') NOT NULL,
   created_at VARCHAR(30) DEFAULT NULL,
   CONSTRAINT ux_reaction_user_post_type UNIQUE (user_id, post_id, type),
-  CONSTRAINT fk_reactions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  CONSTRAINT fk_reactions_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+  CONSTRAINT fk_reactions_user FOREIGN KEY (user_id) REFERENCES users(id),
+  CONSTRAINT fk_reactions_post FOREIGN KEY (post_id) REFERENCES posts(id)
 );
 CREATE TABLE IF NOT EXISTS global_settings (
   setting_key VARCHAR(50) PRIMARY KEY,
@@ -152,8 +145,8 @@ CREATE TABLE IF NOT EXISTS reviews (
   created_at VARCHAR(30) DEFAULT NULL,
   updated_at VARCHAR(30) DEFAULT NULL,
   CONSTRAINT ux_review_user_post UNIQUE (user_id, post_id),
-  FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  CONSTRAINT fk_reviews_post FOREIGN KEY (post_id) REFERENCES posts(id),
+  CONSTRAINT fk_reviews_user FOREIGN KEY (user_id) REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS suggestions_reports (
   id CHAR(36) NOT NULL PRIMARY KEY,
@@ -188,12 +181,8 @@ CREATE TABLE IF NOT EXISTS suggestions_reports (
   created_at VARCHAR(30) DEFAULT NULL,
   updated_at VARCHAR(30) DEFAULT NULL,
   closed_at VARCHAR(30) DEFAULT NULL,
-  CONSTRAINT fk_suggestions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE
-  SET NULL,
-    CONSTRAINT fk_suggestions_post FOREIGN KEY (related_post_id) REFERENCES posts(id) ON DELETE
-  SET NULL,
-    CONSTRAINT fk_suggestions_related_user FOREIGN KEY (related_user_id) REFERENCES users(id) ON DELETE
-  SET NULL,
-    CONSTRAINT fk_suggestions_assigned_to FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE
-  SET NULL
+  CONSTRAINT fk_suggestions_user FOREIGN KEY (user_id) REFERENCES users(id),
+  CONSTRAINT fk_suggestions_post FOREIGN KEY (related_post_id) REFERENCES posts(id),
+  CONSTRAINT fk_suggestions_related_user FOREIGN KEY (related_user_id) REFERENCES users(id),
+  CONSTRAINT fk_suggestions_assigned_to FOREIGN KEY (assigned_to) REFERENCES users(id)
 );
