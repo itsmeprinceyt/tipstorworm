@@ -17,30 +17,30 @@
     "bcryptjs": "^3.0.3",
     "framer-motion": "^13.2.0",
     "js-cookie": "^3.0.8",
-    "lucide-react": "^1.41.0",
-    "mysql2": "^3.24.3",
-    "next": "^16.4.6",
+    "lucide-react": "^1.55.0",
+    "mysql2": "^3.24.5",
+    "next": "16.2.11",
     "next-auth": "^4.24.15",
     "rate-limiter-flexible": "^11.2.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-hot-toast": "^2.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hot-toast": "^2.6.1",
     "uuid": "^14.0.2"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/js-cookie": "^3.0.6",
-    "@types/node": "^26",
+    "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10.10.0",
-    "eslint-config-next": "16.3.4",
-    "tailwindcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.11",
     "tailwindcss-motion": "^1.1.1",
-    "typescript": "^7"
+    "tailwindcss": "^4",
+    "typescript": "^5"
   },
   "allowScripts": {
-    "unrs-resolver@1.11.1": true
+    "unrs-resolver@1.12.2": true,
+    "sharp@0.34.5": true
   }
 }
